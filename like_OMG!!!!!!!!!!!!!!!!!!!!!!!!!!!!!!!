@@ -1,0 +1,27 @@
+from flask import Flask
+import random
+
+app = Flask(__name__)
+
+facts_list = [
+    "Elon Musk claims that social networks are designed to keep us on their platforms so that we spend as much time as possible viewing content.",
+    "According to a study conducted in 2018, more than 50% of people aged 18–34 think they are addicted to their smartphones.",
+    "Social networks have both positive and negative sides, and we should be aware of both when using these platforms.",
+    "The study of technology addiction is one of the most relevant areas of modern scientific research."
+]
+
+coin_toss = ["Heads.", "Tails."]
+
+@app.route("/")
+def index():
+    return '<h1>HELLO! On this page, you can learn a few interesting facts about technology addiction or do a Toss!</h1><a href="/coin_toss">Toss a coin!</a><br><a href="/random_fact">Display a random fact!</a>'
+
+@app.route("/random_fact")
+def random_fact():
+    return f'<p>{random.choice(facts_list)}</p>'
+
+@app.route("/coin_toss")
+def coin_toss_page():
+    return f'<h1>{random.choice(coin_toss)}</h1>'
+
+app.run(debug=True)
